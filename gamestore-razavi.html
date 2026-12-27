@@ -477,7 +477,7 @@ function lang_init(appState, handleLanguageChangeCb, welcomeModalCb) {
   }
   translationState.lang_orig_text[".title"] = document.title;
   
-  const force_lang = Storage.getString("force_lang");
+  const force_lang = Storage.getString("force_lang") || "fa_fa"; // Gamestore Razavi: Persian by default
   if (force_lang != null) {
     lang_set(force_lang, true).catch(error => {
       console.error("Failed to set forced language:", error);

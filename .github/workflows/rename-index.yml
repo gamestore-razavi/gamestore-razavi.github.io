@@ -1,0 +1,17 @@
+name: Rename site file
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename to index.html
+        run: |
+          git mv -f gamestore-razavi.html index.html
+          git config user.name "gamestore-razavi"
+          git config user.email "gamestore-razavi@users.noreply.github.com"
+          git commit -m "Replace index.html with updated site"
+          git push
